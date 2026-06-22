@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识对照 · 宝威体育</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f7f9fc;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+        .wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 顶部导航 */
+        nav {
+            background: #0f172a;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        nav .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            color: #e2e8f0;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(135deg, #0b1120 0%, #1a2332 100%);
+            padding: 72px 0 80px;
+            text-align: center;
+            color: #f1f5f9;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: #60a5fa;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.12rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        .hero .lead-tag {
+            display: inline-block;
+            margin-top: 28px;
+            background: #1e3a5f;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.92rem;
+            color: #bfdbfe;
+            border: 1px solid #334155;
+        }
+
+        /* 通用区块 */
+        section {
+            padding: 56px 0;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title:after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #d1d9e6;
+        }
+
+        /* 三场景卡片 */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .scenario-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px 24px 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .scenario-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+        }
+        .scenario-card .icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .scenario-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .scenario-card p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .scenario-card .tag {
+            display: inline-block;
+            margin-top: 16px;
+            background: #eef2f6;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        /* 常见说明 (FAQ 摘要) */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .faq-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+        .faq-item p {
+            font-size: 0.95rem;
+            color: #475569;
+            max-width: 85%;
+        }
+
+        /* 段落内强调链接 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+        a:hover {
+            border-bottom-color: #2563eb;
+        }
+
+        /* 底部 */
+        footer {
+            background: #0f172a;
+            color: #64748b;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 820px) {
+            .scenario-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .scenario-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            nav .wrap {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 24px;
+            }
+            .hero {
+                padding: 48px 0 56px;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .faq-item p {
+                max-width: 100%;
+            }
+            .faq-summary {
+                padding: 28px 20px;
+            }
+            section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="wrap">
+            <div class="logo"><span>✦</span> 对照·宝威</div>
+            <ul class="nav-links">
+                <li><a href="#intro">概述</a></li>
+                <li><a href="#scenarios">场景</a></li>
+                <li><a href="#faq">说明</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <div class="wrap">
+            <h1>查询 · 对照 · 延伸<br><em>宝威体育</em> 信息索引</h1>
+            <p>从日常快速查证，到结构化的内容对照，再到相关知识的延伸阅读——围绕体育、数据与资讯，我们提供一种轻量而清晰的导航方式。</p>
+            <span class="lead-tag">📋 知识型入口 · 非官方聚合</span>
+        </div>
+    </header>
+
+    <!-- 核心介绍 -->
+    <section id="intro">
+        <div class="wrap">
+            <div class="section-title">🧭 定位说明</div>
+            <p style="font-size:1.05rem; max-width: 880px;">
+                如果你需要快速查阅与体育领域相关的信息，<a href="https://page-baowei.com">宝威体育</a> 可以作为起点之一。
+                这里不生产原始数据，而是将常见的查询需求、数据对照和延伸阅读线索加以整理，帮助浏览者节省跳转与筛选的时间。
+                从赛事基础信息到统计对照，再到背景延伸，每一层都保持克制与有序。
+            </p>
+        </div>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <section id="scenarios">
+        <div class="wrap">
+            <div class="section-title">📌 三个常用场景</div>
+            <div class="scenario-grid">
+                <div class="scenario-card">
+                    <span class="icon">🔍</span>
+                    <h3>日常快速查询</h3>
+                    <p>比赛日期、对阵双方、近期走势——当你只需要一个准确答案而不想被信息流淹没，直接定位关键字段即可。</p>
+                    <span class="tag">效率优先</span>
+                </div>
+                <div class="scenario-card">
+                    <span class="icon">📊</span>
+                    <h3>数据对照参考</h3>
+                    <p>将不同赛事、赛季或球员的指标并排放置，便于横向比较。适合赛前分析或复盘时做简单对照。</p>
+                    <span class="tag">结构清晰</span>
+                </div>
+                <div class="scenario-card">
+                    <span class="icon">📎</span>
+                    <h3>延伸阅读线索</h3>
+                    <p>基于当前内容引出背景规则、历史沿革或相关术语，帮助需要深入了解的读者继续探索。</p>
+                    <span class="tag">知识链接</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <section id="faq">
+        <div class="wrap">
+            <div class="section-title">📖 常见说明</div>
+            <div class="faq-summary">
+                <div class="faq-item">
+                    <h4>这个页面与官方平台是什么关系？</h4>
+                    <p>本页是对 <a href="https://page-baowei.com">宝威体育</a> 的内容方向与使用场景所做的知识型梳理，并非官方镜像或替代入口。所有指向均保持原始链接。</p>
+                </div>
+                <div class="faq-item">
+                    <h4>查询的数据来自哪里？</h4>
+                    <p>页面本身不存储数据库，所有对照信息和延伸阅读均基于公开可查的来源进行组织。建议用户通过 a 标签直接前往 <a href="https://page-baowei.com">宝威体育</a> 获取一手信息。</p>
+                </div>
+                <div class="faq-item">
+                    <h4>“延伸阅读”包含哪些内容？</h4>
+                    <p>主要包括规则说明、术语解释、历史背景以及常见统计口径的对比，所有内容都经过精简和转述，不替代原始出处。</p>
+                </div>
+                <div class="faq-item">
+                    <h4>页面是否会更新？</h4>
+                    <p>本介绍页为静态索引，不定期根据信息结构做优化。核心链接始终指向 <a href="https://page-baowei.com">宝威体育</a>，不会失效。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="wrap">
+            <p>知识索引 · 基于公开信息整理 · 内容方向仅作参考</p>
+            <p style="margin-top: 6px;">指向 <a href="https://page-baowei.com" style="color:#94a3b8; border-bottom-color: #475569;">宝威体育</a>  ·  非官方页面</p>
+        </div>
+    </footer>
+</body>
+</html>
